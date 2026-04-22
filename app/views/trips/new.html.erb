@@ -1,2 +1,17 @@
-<h1>Trips#new</h1>
-<p>Find me in app/views/trips/new.html.erb</p>
+<form action="<%= trips_path %>" method="post">
+  <h2 class="mb-4">Create a New Trip</h2>
+  <div class="mb-3">
+    <label for="trip_name" class="form-label">Trip Name</label>
+    <input type="text" class="form-control" id="trip_name" name="trip[name]" required>
+  </div>
+  <div class="mb-3">
+    <label for="trip_start_date" class="form-label">Start Date</label>
+    <input type="date" class="form-control" id="trip_start_date" name="trip[start_date]" required>
+  </div>
+  <div class="mb-3">
+    <label for="trip_end_date" class="form-label">End Date</label>
+    <input type="date" class="form-control" id="trip_end_date" name="trip[end_date]" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Create Trip</button>
+  <%= link_to "Cancel", trips_path, class: "btn btn-secondary ms-2" %>
+</form>
