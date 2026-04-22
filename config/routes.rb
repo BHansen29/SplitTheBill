@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "expenses/new"
+  get "expenses/create"
+  get "expenses/show"
+  get "expenses/destroy"
   get "trips/index"
   get "trips/new"
   get "trips/create"
@@ -19,5 +23,23 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  resources :trips
+  resources :trips do
+    resources :expenses, only: [ :new, :create, :show, :destroy ]
+    collection do
+      get :invites
+    end
+
+    member do
+      get :invite
+      post :add_member
+      delete :remove_member
+    end
+  end
+
+  resources :trip_groups do
+    member do
+      post :accept
+      delete :decline
+    end
+  end
 end

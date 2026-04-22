@@ -1,0 +1,10 @@
+<form action="<%= add_member_trip_path(@trip) %>" method="post">
+  <div class="mb-3">
+    <label for="email" class="form-label">Friend's Email</label>
+    <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+  </div>
+  <div class="d-grid gap-2">
+    <button type="submit" class="btn btn-danger">Send Invite</button>
+    <a href="<%= trip_path(@trip) %>" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>

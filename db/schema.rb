@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_04_21_185735) do
+ActiveRecord::Schema[7.2].define(version: 2026_04_22_133712) do
   create_table "expenses", force: :cascade do |t|
     t.string "description"
     t.decimal "amount"
@@ -38,6 +38,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_04_21_185735) do
     t.integer "trip_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "status", default: "pending"
     t.index ["trip_id"], name: "index_trip_groups_on_trip_id"
     t.index ["user_id"], name: "index_trip_groups_on_user_id"
   end
