@@ -1,2 +1,45 @@
-<h1>Expenses#new</h1>
-<p>Find me in app/views/expenses/new.html.erb</p>
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4 class="mb-0">Add New Expense to <%= @trip.name %></h4>
+        </div>
+        <div class="card-body">
+            <form action="<%= trip_expenses_path(@trip) %>" method="post">
+                <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+                <div class="mb-3">
+                    <label for="expense_description" class="form-label">Description</label>
+                    <input type="text" name="expense[description]" id="expense_description" class="form-control" required autocomplete="off">
+                </div>
+                <div class="mb-3">
+                    <label for="expense_amount" class="form-label">Amount</label>
+                    <input type="number" name="expense[amount]" id="expense_amount" class="form-control" step="0.01" required autocomplete="off">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Paid By</label>
+                    <select name="expense[user_id]" class="form-control" required>
+                        <% @trip.users.each do |user| %>
+                            <option value="<%= user.id %>"><%= user.email %></option>
+                        <% end %>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Shared by</label>
+                    <div class="border rounded p-3">
+                        <% @trip.users.each do |user| %>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="expense[shared_user_ids][]" value="<%= user.id %>" id="user_<%= user.id %>">
+                            <label class="form-check-label" for="user_<%= user.id %>">
+                            <%= user.email %>
+                            </label>
+                        </div>
+                        <% end %>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-danger">Create Expense</button>
+                <%= link_to "Cancel", trip_path(@trip), class: "btn btn-secondary ms-2" %>
+            </form>
+        </div>
+    </div>
+  </div>
+</div>

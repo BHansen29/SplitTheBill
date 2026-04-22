@@ -53,9 +53,13 @@
             <li class="list-group-item d-flex justify-content-between align-items-center">
               <div>
                 <strong><%= expense.description %></strong>
-                <p class="text-muted small mb-0">Paid by: <%= expense.paid_by.email %></p>
+                <p class="text-muted small mb-0">Paid by: <%= expense.user.email %></p>
+                <p class="text-muted small mb-0">Shared with: <%= expense.shared_users.map(&:email).join(", ") %></p>
               </div>
-              <span class="badge bg-secondary text-white">$<%= expense.amount %></span>
+              <div class="d-flex flex-column align-items-end gap-2">
+                <span class="badge bg-secondary text-white">$<%= expense.amount %></span>
+                <%= button_to "Delete", trip_expense_path(@trip, expense), method: :delete, class: "btn btn-danger btn-sm" %>
+              </div>
             </li>
           <% end %>
         <% else %>

@@ -10,6 +10,6 @@ class User < ApplicationRecord
   # Expenses that the user paid for
   has_many :expenses, dependent: :destroy
   # Expenses that the user owes money for
-  has_many :expense_shares, dependent: :destroy
-  has_many :shared_expenses, through: :expense_shares, source: :expense
+  has_many :shared_expenses, dependent: :destroy
+  has_many :expenses_to_pay, through: :shared_expenses, source: :expense
 end

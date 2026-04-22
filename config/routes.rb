@@ -30,6 +30,7 @@ Rails.application.routes.draw do
     end
 
     member do
+      get :settle_up
       get :invite
       post :add_member
       delete :remove_member

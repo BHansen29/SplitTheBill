@@ -64,6 +64,43 @@ class TripsController < ApplicationController
     @trip = Trip.find(params[:id])
   end
 
+  # Expense settlement logic
+  def settle_up
+    @trip = Trip.find(params[:id])
+    @members = @trip.users
+
+    # Creates a hash table for each user and their balance.
+    balances = Hash.new(0)
+    @trip.expenses.each do |expense|
+      # Gives the user who paid for each expense the amount they paid.
+      balances[expense.user_id] += expense.amount
+
+      share = expense.amount / (expense.shared_users.count)
+      expense.shared_users.each do |user|
+        # Subtracts the share of the expense from each user that shared it.
+        balances[user.id] -= share
+      end
+    end
+
+    # Sorts users in the group into two categories, either they are owed money or they owe money to other members
+    payer = balances.select { |user_id, balance| balance > 0 }
+    borrower = balances.select { |user_id, balance| balance < 0 }
+
+    @settlements = []
+    # Matches payers with borrowers
+    payer.each do |payer_id, amount_owed|
+      borrower.each do |borrower_id, amount_owing|
+        next if amount_owed <= 0 || amount_owing >= 0
+
+        # Finds the cheaper option between the two, either the payer gets fully paid back or the borrower pays off their debt, and creates a settlement for that amount.
+        settlement_amount = [ amount_owed, amount_owing.abs ].min
+        @settlements << { payer: User.find(payer_id), borrower: User.find(borrower_id), amount: settlement_amount }
+
+        balances[payer_id] -= settlement_amount
+        balances[borrower_id] += settlement_amount
+      end
+    end
+  end
   private def trip_params
     params.require(:trip).permit(:name, :description, :start_date, :end_date)
   end
