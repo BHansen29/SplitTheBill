@@ -1,8 +1,8 @@
 Rails.application.routes.draw do
-  get "trip/index"
-  get "trip/new"
-  get "trip/create"
-  get "trip/show"
+  get "trips/index"
+  get "trips/new"
+  get "trips/create"
+  get "trips/show"
   get "pages/home"
   root "pages#home"
   devise_for :users
