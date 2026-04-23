@@ -33,6 +33,6 @@ class ExpensesController < ApplicationController
     @trip = Trip.find(params[:trip_id])
   end
   def expense_params
-    params.require(:expense).permit(:amount, :description, :user_id, shared_user_ids: [])
+    params.require(:expense).permit(:amount, :description, :user_id, :date, shared_user_ids: [])
   end
 end

@@ -52,7 +52,7 @@
           <% @trip.expenses.each do |expense| %>
             <li class="list-group-item d-flex justify-content-between align-items-center">
               <div>
-                <strong><%= expense.description %></strong>
+                <strong><%= expense.description %> <em>(<%= expense.date %>)</em></strong>
                 <p class="text-muted small mb-0">Paid by: <%= expense.user.email %></p>
                 <p class="text-muted small mb-0">Shared with: <%= expense.shared_users.map(&:email).join(", ") %></p>
               </div>
