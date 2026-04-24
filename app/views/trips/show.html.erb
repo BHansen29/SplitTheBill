@@ -45,7 +45,7 @@
     <div class="card shadow-sm">
       <div class="card-header bg-light d-flex justify-content-between align-items-center">
         <h5 class="mb-0">Expense Details</h5>
-        <span class="badge bg-secondary text-white">$<%= @trip.expenses.sum(:amount) %> Total</span>
+        <span class="badge bg-secondary text-white">$<%= @trip.expenses.sum(:amount).round(2) %> Total</span>
       </div>
       <ul class="list-group list-group-flush">
         <% if @trip.expenses.any? %>
