@@ -86,7 +86,7 @@ class TripsController < ApplicationController
     payer = balances.select { |user_id, balance| balance > 0 }
     borrower = balances.select { |user_id, balance| balance < 0 }
 
-    @settlements = [ ]
+    @settlements = []
     # Matches payers with borrowers
     payer.each do |payer_id, amount_owed|
       borrower.each do |borrower_id, amount_owing|
