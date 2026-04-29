@@ -27,6 +27,12 @@ class TripsController < ApplicationController
     if !(current_user.trips.include?(@trip))
       redirect_to trips_path, alert: "You are not authorized to view this trip."
     end
+
+    # Collects data for the Chart.js visual.
+    @spending_data = @trip.users.map do |user|
+      total_spent = @trip.expenses.where(user: user).sum(:amount)
+      { user: user, total_spent: total_spent }
+    end
   end
 
   def invites

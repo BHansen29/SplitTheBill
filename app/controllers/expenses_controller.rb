@@ -27,6 +27,22 @@ class ExpensesController < ApplicationController
     redirect_to trip_path(@trip), notice: "Expense was successfully deleted."
   end
 
+  def edit
+    @trip = Trip.find(params[:trip_id])
+    @expense = @trip.expenses.find(params[:id])
+  end
+
+  def update
+    @trip = Trip.find(params[:trip_id])
+    @expense = @trip.expenses.find(params[:id])
+
+    if @expense.update(expense_params)
+      redirect_to trip_path(@trip), notice: "Expense was successfully updated."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
   # Automatically sets the trip when working with expenses.
   def set_trip

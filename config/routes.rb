@@ -24,7 +24,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :trips do
-    resources :expenses, only: [ :new, :create, :show, :destroy ]
+    resources :expenses, only: [ :new, :create, :destroy, :edit, :update ]
     collection do
       get :invites
     end

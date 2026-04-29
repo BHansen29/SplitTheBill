@@ -1,4 +1,4 @@
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js" nonce="<%= request.content_security_policy_nonce %>"></script>
 <h1 class="mb-4"><%= @trip.name %></h1>
 <p>
   <strong>Dates:</strong> <%= @trip.start_date %> to <%= @trip.end_date %>
@@ -58,7 +58,10 @@
               </div>
               <div class="d-flex flex-column align-items-end gap-2">
                 <span class="badge bg-secondary text-white">$<%= expense.amount %></span>
-                <%= button_to "Delete", trip_expense_path(@trip, expense), method: :delete, class: "btn btn-danger btn-sm" %>
+                <div class="d-flex flex-row align-items-center gap-2">
+                  <%= button_to "Delete", trip_expense_path(@trip, expense), method: :delete, class: "btn btn-danger btn-sm" %>
+                  <%= link_to "Edit", edit_trip_expense_path(@trip, expense), class: "btn btn-secondary btn-sm" %>
+                </div>
               </div>
             </li>
           <% end %>
@@ -74,6 +77,19 @@
           <%= link_to "Settle Up", settle_up_trip_path(@trip), class: "btn btn-success ms-2" %>
         <% end %>
       </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4 mt-4">
+    <div class="card-header bg-white">
+      <h5 class="mb-0">Spending Breakdown</h5>
+    </div>
+    <div class="card-body">
+      <canvas
+        data-controller="chart"
+        data-chart-data-value="<%= @spending_data.to_json %>"
+        width="400" height="200">
+      </canvas>
     </div>
   </div>
 </div>
