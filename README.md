@@ -1,24 +1,37 @@
-# README
+# Coderz Final Project / Split The Bill
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Application that allows users to create trips, invite friends, add expeneses, and settle any debts.
 
-Things you may want to cover:
+# Extensions
 
-* Ruby version
+1. Application is able to handle multiple trips, allowing users to be a part of many different trips at the same time.
+2. Application allows users to select who is sharing within an expense, meaning that not everyone in the group is forced to share an expense if they didn't partake.
 
-* System dependencies
+# How to Run
+Pre-reqs
+- Docker Desktop
+- VSCode
+- VSCode Dev Containers Extension
 
-* Configuration
+1. Clone the repository with the following command.
 
-* Database creation
+- git clone https://github.com/cse3901-osu-2026sp-910/coderz_final_project.git
 
-* Database initialization
+2. Open Docker Desktop and Re-open the folder in the dev container.
 
-* How to run the test suite
+- Press Ctrl+Shift+P (on Windows) or Cmd+Shift+P (on Mac)
+- Type "Dev Containers: Open Folder in Container..."
+- Navigate to the cloned repo and select open
 
-* Services (job queues, cache servers, search engines, etc.)
+3. Wait a bit if this is the first time using the application, it will likely take a minute to download required components.
 
-* Deployment instructions
+4. Once open, initialize the application.
 
-* ...
+- Open up a terminal
+- Run the command "bundle install" to install required gems
+- Run the command "rails db:migrate"
+
+5. Start the rails server and access the application
+
+- Run the command "rails server"
+- Access the application on the provided site, likely "http://localhost:3000/"
