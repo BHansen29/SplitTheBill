@@ -13,22 +13,69 @@
   <div class="col-md-9">
     <h1>Your Trips</h1>
     <% if @trips.any? %>
-      <% @trips.each do |trip| %>
-        <div class="card mb-3 shadow-sm border-danger">
-          <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center">
-            <%= trip.name %>
-            <%= link_to "View Details", trip_path(trip), class: "btn btn-sm btn-danger" %>
+      <p class="text-danger" onclick="sortToggle();"><strong>Sort Options +</strong></p> 
+      <div id="sort-options-panel" style="display: none;">
+        <ul class="sort-options-list" style="list-style-type: none;">
+          <li onclick="sortAlphabetically();">Alphabetical Ascending</li>
+          <li onclick="sortReverseAlphabetically();">Alphabetical Descending</li> 
+        </ul> 
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <% @trips.each do |trip| %>
+          <div class="trip-card card mb-3 shadow-sm border-danger">
+            <div class="trip-card-header card-header bg-light fw-bold d-flex justify-content-between align-items-center">
+              <%= trip.name %>
+              <%= link_to "View Details", trip_path(trip), class: "btn btn-sm btn-danger" %>
+            </div>
+            <div class="card-body">
+              <p class="card-text">
+                <small>
+                  <strong>Dates:</strong> <%= trip.start_date %> to <%= trip.end_date %><br>
+                  <strong>Members:</strong> <%= trip.users.count %>
+                </small>
+              </p>
+            </div>
           </div>
-          <div class="card-body">
-            <p class="card-text">
-              <small>
-                <strong>Dates:</strong> <%= trip.start_date %> to <%= trip.end_date %><br>
-                <strong>Members:</strong> <%= trip.users.count %>
-              </small>
-            </p>
-          </div>
-        </div>
-      <% end %>
+        <% end %>
+      </div>
+      <script>
+        let sortVisible = false;
+       	let cards = []; 
+	function sortToggle() {
+          let sortPanel = document.getElementById("sort-options-panel");
+	  if (sortVisible) {
+	    sortPanel.style.display = "none";
+            sortVisible = false;
+	  } else {
+	    sortPanel.style.display = "block";
+	    sortVisible = true;	
+	  }
+        }
+	function populateCards() {
+	  const cardObjects = document.querySelectorAll(".trip-card");
+	  for (const cardObject of cardObjects) {
+	    const name = cardObject.querySelector(".trip-card-header").textContent.trim();
+	    cards.push({name: name, obj: cardObject});
+	  }
+	}	
+	function sortAlphabetically() {
+	  cards.sort((a, b) => a.name.localeCompare(b.name));
+	  reorderCards();
+	}
+	function sortReverseAlphabetically() {
+	  cards.sort((a, b) => b.name.localeCompare(a.name));
+	  reorderCards();
+	}
+	function reorderCards() {
+	  let cardNumber = 1;
+	  for (const card of cards) {
+	    card.obj.style.order = cardNumber;
+	    cardNumber++;
+	  } 
+	}
+        populateCards();	
+
+      </script>
     <% else %>
       <div class="col-12">
         <div class="alert alert-info shadow-sm">
