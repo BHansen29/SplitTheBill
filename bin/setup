@@ -2,7 +2,11 @@
 require "fileutils"
 
 APP_ROOT = File.expand_path("..", __dir__)
+<<<<<<< HEAD
 APP_NAME = "split-bill"
+=======
+APP_NAME = "coderz-final-project"
+>>>>>>> 27ceddce96bdc1adfd50a1d7a182345851addf37
 
 def system!(*args)
   system(*args, exception: true)

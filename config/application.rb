@@ -6,7 +6,11 @@ require "rails/all"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+<<<<<<< HEAD
 module SplitBill
+=======
+module CoderzFinalProject
+>>>>>>> 27ceddce96bdc1adfd50a1d7a182345851addf37
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.2

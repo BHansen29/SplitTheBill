@@ -1,0 +1,32 @@
+<div class="text-center py-5">
+  <h1 class="display-4 fw-bold">Split the Bill</h1>
+  <p class="lead text-muted mb-4">
+    The easiest way to plan and track expenses with friends
+  </p>
+
+  <% if user_signed_in? %>
+    <%= link_to "Go to My Trips", trips_path, class: "btn btn-danger btn-lg" %>
+  <% else %>
+    <div class="d-flex justify-content-center gap-2">
+      <%= link_to "Get Started", new_user_registration_path, class: "btn btn-danger btn-lg" %>
+      <%= link_to "Log In", new_user_session_path, class: "btn btn-outline-danger btn-lg" %>
+    </div>
+  <% end %>
+</div>
+
+<hr class="my-5">
+
+<div class="row text-center g-4">
+  <div class="col-md-4">
+    <h5>1. Create a Trip</h5>
+    <p class="text-muted small">Easily create trips by setting name, dates, and invite your friends</p>
+  </div>
+  <div class="col-md-4">
+    <h5>2. Log Expenses</h5>
+    <p class="text-muted small">Log expenses on the go</p>
+  </div>
+  <div class="col-md-4">
+    <h5>3. Settle Up</h5>
+    <p class="text-muted small">Divide the cost and see who owns whom and close the trips.</p>
+  </div>
+</div>
